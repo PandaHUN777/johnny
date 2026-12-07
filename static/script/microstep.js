@@ -161,8 +161,8 @@ function addAccStep() {
 }
 
 function subAccStep() {
-    const newAccValue = accumulator - dataBus;
-    writeToAccumulator(newAccValue); // handle underflow in writeToAccumulator
+    // Changed 2026-12-07: saturate SUB at zero, as in the original Johnny.
+    writeToAccumulator(Math.max(0, accumulator - dataBus));
 }
 
 function accToDbStep() {
